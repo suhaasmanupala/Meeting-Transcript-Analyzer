@@ -1,0 +1,9 @@
+openai>=1.0.0
+python-dotenv>=1.0.0
+python-dateutil>=2.8.2
+flask>=3.0.0
+werkzeug>=3.0.0
+# Free API alternatives (install as needed)
+groq>=0.4.0  # For Groq API (FREE, no credit card needed) - NOW ENABLED
+# google-generativeai>=0.3.0  # For Google Gemini API (FREE)
+# requests>=2.31.0  # For Ollama/local APIs

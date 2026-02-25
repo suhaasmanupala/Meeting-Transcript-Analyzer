@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meeting Transcript Analyzer</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📋 Meeting Transcript Analyzer</h1>
+            <p class="subtitle">Upload your meeting transcript and get structured analysis with action items, decisions, and follow-up emails</p>
+        </header>
+
+        <main>
+            <div class="upload-section">
+                <form id="uploadForm" enctype="multipart/form-data">
+                    <div class="form-group upload-group">
+                        <label for="files">Upload Transcript File(s) (.txt)</label>
+                        <div class="file-upload-wrapper">
+                            <input type="file" id="files" name="files" accept=".txt" multiple required>
+                            <label for="files" class="file-label">
+                                <div class="upload-icon-wrapper">
+                                    <svg class="upload-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                        <polyline points="17 8 12 3 7 8"></polyline>
+                                        <line x1="12" y1="3" x2="12" y2="15"></line>
+                                    </svg>
+                                </div>
+                                <span class="file-text">Drag and drop files here or click to browse</span>
+                                <span class="file-hint">Supports multiple .txt files</span>
+                            </label>
+                            <div class="file-list" id="fileList"></div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="reference_date">Reference Date</label>
+                        <input type="date" id="reference_date" name="reference_date" required>
+                        <small>Used to resolve relative deadlines (e.g., "by Friday")</small>
+                    </div>
+
+                    <button type="submit" id="analyzeBtn" class="btn-primary">
+                        <span class="btn-text">Analyze Transcript(s)</span>
+                        <span class="btn-loader" style="display: none;">⏳ Processing...</span>
+                    </button>
+                </form>
+            </div>
+
+            <div id="loadingSection" class="loading-section" style="display: none;">
+                <div class="spinner"></div>
+                <p>Analyzing your transcript... This may take a few moments.</p>
+            </div>
+
+            <div id="resultSection" class="result-section" style="display: none;">
+                <div id="resultsContainer"></div>
+            </div>
+
+            <div id="errorSection" class="error-section" style="display: none;">
+                <div class="error-box">
+                    <span class="error-icon">⚠️</span>
+                    <h3>Error</h3>
+                    <p id="errorMessage"></p>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+    <p>Meeting Transcript Analyzer</p>
+    <p>Developed by Suhaas Manupala | © 2026 | Contact: <a href="mailto:suhaasmanupala@gmail.com">suhaasmanupala@gmail.com</a> | <a href="https://github.com/yourusername/meeting-transcript-analyzer">GitHub</a></p>
+</footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
